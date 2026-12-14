@@ -23,3 +23,11 @@ Run from this folder in PowerShell, after removing PAUSE for testing:
     .\.venv\Scripts\python.exe run.py post --stub --no-voice --dry-run --previews out
 
 FFmpeg and ffprobe must be on PATH. Open a new terminal after installation.
+
+## Pending render verification
+FFmpeg download did not complete in this session. Install it with:
+
+    winget install --id Gyan.FFmpeg -e --accept-package-agreements --accept-source-agreements
+
+Then open a new terminal and run the local dry-run command above. A sample video has not yet been rendered or uploaded.
+
