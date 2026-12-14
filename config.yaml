@@ -1,0 +1,52 @@
+# Channel configuration. Secrets are NEVER stored here - they come from environment variables.
+channel:
+  name: "Tiny Bloop Club"          # change freely; used in descriptions only
+  mascot: "Bloop"                   # original blob character
+  language: en
+  region: US                        # trend region for the YouTube "most viewed" search
+  category_id: "27"                 # 27 = Education
+  made_for_kids: true               # always true for this channel (COPPA / YouTube requirement)
+  synthetic_disclosure: true        # sets containsSyntheticMedia (AI-made voice/visuals) honestly
+
+schedule:
+  weekly_cap: 4                     # hard ceiling on uploads in any rolling 7 days
+  # The posting days/times live in .github/workflows/post.yml (Mon / Wed / Fri by default)
+
+video:
+  width: 720                        # drawn at 720x1280, upscaled to 1080x1920 by ffmpeg
+  height: 1280
+  out_width: 1080
+  out_height: 1920
+  fps: 15
+  min_seconds: 24
+  max_seconds: 55                   # hard limit is 60; we keep a safety margin
+  max_narration_words: 90
+
+audio:
+  tts: auto                         # auto | edge | espeak | none
+  voice: en-US-AnaNeural            # child-friendly edge-tts voice
+  rate: "-8%"                       # slightly slower for 4-6 year olds
+  require_voice_for_upload: true    # refuse to publish a silent video
+  music_volume: 0.22
+
+trends:
+  refresh_days: 3                   # re-scan YouTube for what is popular every 3 days
+  lookback_days: 14
+  queries:
+    - kids learning shorts
+    - counting for toddlers
+    - colors for kids
+    - preschool songs
+    - toddler animals
+    - bedtime for kids
+    - shapes for kids
+  top_n: 25
+
+ai:
+  provider: gemini                  # FREE: gemini | groq.  (anthropic = paid, optional)
+  model: gemini-2.5-flash           # groq users: llama-3.3-70b-versatile. Override with LLM_MODEL env var if retired.
+  max_attempts: 3                   # new script attempts per slot before skipping the slot
+
+publish:
+  privacy: public                   # public | unlisted | private. NOTE: unaudited API projects are forced private by YouTube
+  dedupe_days: 45                   # do not repeat the same theme inside this window

@@ -1,0 +1,10 @@
+__pycache__/
+out/
+*.pyc
+
+.venv/
+.env
+.env.*
+client_secret*.json
+*credentials*.json
+

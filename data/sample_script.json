@@ -1,0 +1,15 @@
+{
+  "title": "Let's Count Five Stars",
+  "theme": "counting stars and colours",
+  "learning_goal": "count to five, name red and blue, finish a pattern",
+  "description": "A calm little video that counts to five, names two colours and finishes a simple pattern.",
+  "tags": ["counting", "colors", "patterns", "stars"],
+  "scenes": [
+    {"type": "title", "icon": "star", "color": "yellow", "text": "Count With Bloop", "say": "Hi, I am Bloop! Let us count with me."},
+    {"type": "count", "icon": "star", "color": "yellow", "n": 5, "text": "5 stars", "say": "One, two, three, four, five stars!"},
+    {"type": "color", "color": "red", "icon": "apple", "text": "Red", "say": "This apple is red. Red, red, red!"},
+    {"type": "compare", "icon": "fish", "color": "blue", "a_label": "Big", "b_label": "Small", "say": "A big fish. And a small fish."},
+    {"type": "pattern", "items": [{"icon": "circle", "color": "red"}, {"icon": "star", "color": "blue"}, {"icon": "circle", "color": "red"}, {"icon": "star", "color": "blue"}], "text": "What comes next?", "say": "Red circle, blue star. What comes next? A blue star!"},
+    {"type": "outro", "icon": "heart", "color": "pink", "text": "See you soon!", "say": "Great counting! Bye bye."}
+  ]
+}
